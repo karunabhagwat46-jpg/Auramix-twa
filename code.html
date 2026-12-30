@@ -1,0 +1,272 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraMix — Settings, Wallpapers &amp; APK</title>
+  <link rel="manifest" href="../../manifest.json">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0D',
+        'surface': '#121216',
+        'surface-container-low': '#121216',
+        'surface-container': '#1B1B1F',
+        'surface-container-high': '#25252B',
+        'surface-container-highest': '#303034',
+        'on-surface': '#F3EFF5',
+        'on-surface-variant': '#C8C5CB',
+        'primary': '#D4AF37',
+        'on-primary': '#241A00',
+        'primary-container': '#3C2F00',
+        'on-primary-container': '#FFE088',
+        'secondary': '#F59E0B',
+        'on-secondary': '#2A1700',
+        'secondary-container': '#472A00',
+        'on-secondary-container': '#FFDDB8',
+        'outline': '#5F5E63',
+        'outline-variant': '#303034',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#F59E0B',
+        'on-warning': '#2A1700',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-obsidian-black text-on-surface font-body antialiased">
+  <div class="relative min-h-[884px] w-full max-w-md mx-auto bg-obsidian-black flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Ambient Wallpaper Layer -->
+    <div class="fixed inset-0 max-w-md mx-auto pointer-events-none z-0">
+      <img src="images/image_1.png" alt class="w-full h-full object-cover opacity-20">
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian-black/80 via-obsidian-black/90 to-obsidian-black"></div>
+    </div>
+
+    <!-- Top App Shell Header + Search -->
+    <header class="sticky top-0 z-20 bg-obsidian-black/85 backdrop-blur-md border-b border-outline-variant px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center">
+            <span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">graphic_eq</span>
+          </div>
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">AuraMix</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <span class="material-symbols-outlined text-success text-sm" aria-hidden="true">offline_pin</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">PWA · TWA Ready</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: searchbar-standard -->
+      <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant focus-within:border-primary transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-on-surface-variant text-lg" aria-hidden="true">search</span>
+        <input type="search" aria-label="Search settings or APK build steps" placeholder="Search wallpapers, cache, APK steps..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+      </form>
+    </header>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-xl">
+
+      <div>
+        <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Settings &amp; TWA</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Wallpapers, Offline Storage &amp; Bubblewrap APK</p>
+      </div>
+
+      <!-- Curated Wallpapers & Custom Upload -->
+      <section aria-label="Wallpaper Presets" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Backdrop Wallpapers</h2>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Max 12 MB</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">None / Default</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Obsidian Matte</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Warm Amber Vinyl</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Midnight Studio</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Soft Rain Glass</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-primary-container border border-primary text-left font-label text-label-sm text-on-primary-container">Concert Hall Bokeh</button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <label class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">image</span>
+            <span data-design-text-token="label-sm">Upload Image</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+          </label>
+          <button type="button" class="flex-1 py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Load HTTPS URL</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Offline Cache & IndexedDB Status -->
+      <section aria-label="Offline Caching" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Offline Cache</h2>
+          <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">SW Active</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">App Shell</span>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Cache-First</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">IndexedDB</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">184 MB Cached</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bubblewrap / TWA Android APK Pipeline -->
+      <section aria-label="Bubblewrap TWA APK Build" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bubblewrap TWA APK</h2>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">android</span>
+        </div>
+
+        <ol class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">01</span>
+            <span>Deploy HTTPS PWA (Vercel/Firebase) and verify manifest + Service Worker.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">02</span>
+            <span>Install Node.js, JDK 17, Android SDK &amp; <span class="font-mono text-on-surface">@bubblewrap/cli</span>.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">03</span>
+            <span>Run <span class="font-mono text-on-surface">bubblewrap init --manifest=...</span> and <span class="font-mono text-on-surface">bubblewrap build</span>.</span>
+          </li>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">04</span>
+            <span>Host SHA-256 fingerprint at <span class="font-mono text-on-surface">/.well-known/assetlinks.json</span> for fullscreen TWA.</span>
+          </li>
+        </ol>
+      </section>
+
+    </main>
+
+    <!-- Floating AI Voice Assistant Mic Button -->
+    <button id="voice-mic-btn" type="button" aria-label="Activate AI Voice Assistant" class="fixed bottom-36 right-4 z-30 w-12 h-12 rounded-full bg-primary text-on-primary shadow-lg flex items-center justify-center transition-transform duration-state-change hover:bg-secondary active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">mic</span>
+    </button>
+
+    <!-- Expandable Bottom Mini-Player -->
+    <div id="mini-player" class="fixed bottom-16 left-0 right-0 max-w-md mx-auto z-20 px-page-margin pb-gutter-sm">
+      <div class="rounded-md bg-surface-container-high/95 backdrop-blur-md border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <a href="../home-visualizer/HomeVisualizer.html" class="flex items-center gap-gutter-sm flex-1 text-left">
+          <img src="images/image_2.png" alt="Now playing" class="w-10 h-10 rounded-sm object-cover shrink-0">
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Obsidian Nocturne</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kaelen Vance · 02:14 / 04:08</span>
+          </div>
+        </a>
+        <div class="flex items-center gap-gutter-xs shrink-0">
+          <button type="button" aria-label="Play or pause" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+          </button>
+          <button type="button" aria-label="Next track" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg">skip_next</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation Shell (4 Tabs) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-obsidian-black/95 backdrop-blur-md border-t border-outline-variant px-gutter-sm py-gutter-xs">
+      <div class="grid grid-cols-4 gap-gutter-xs">
+        <a href="../home-visualizer/HomeVisualizer.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+        </a>
+        <a href="../playlists-search/PlaylistsSearch.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">queue_music</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Playlists</span>
+        </a>
+        <a href="../dsp-eq-motion/DspEqMotion.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">equalizer</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">DSP/EQ</span>
+        </a>
+        <a href="../settings-pwa-twa/SettingsPwaTwa.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">tune</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+        </a>
+      </div>
+    </nav>
+  </div>
+
+
+</body></html>
