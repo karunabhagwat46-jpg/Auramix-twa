@@ -9,7 +9,10 @@
   "start_url": "/",
   "theme_color": "#ffffff",
   "icons": [
-    {
+    { "src": "/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png", 
+      "purpose": "any maskable" }
       "src": "https://auramix-twa.karunabhagwat46.workers.dev/favicon.ico",
       "type": "image/x-icon",
       "isSquare": false,
