@@ -2,10 +2,10 @@
   "background_color": "#ffffff",
   "dir": "ltr",
   "display": "standalone",
-  "name": "auramix-twa.karunabhagwat46.workers",
+  "name": "AuraMix Music Player",
   "orientation": "any",
   "scope": "/",
-  "short_name": "auramix-twa.karunabhagwat46.workers",
+  "short_name": "description": "A rich music streaming and EQ visualizer app",
   "start_url": "/",
   "theme_color": "#ffffff",
   "icons": [
