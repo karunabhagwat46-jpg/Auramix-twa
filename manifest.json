@@ -10,7 +10,7 @@
   "start_url": "/",
   "theme_color": "#ffffff",
   "icons": [
-    { "src": "https://auramix-twa.karunabhagwat46.workers.dev/favicon.png",
-      "type": "image/png" ,"sizes":"192x192"}
+    { "src": "1798859285398.jpg",
+      "type": "image/jpeg" ,"sizes":"192x192"}
   ]
 }
