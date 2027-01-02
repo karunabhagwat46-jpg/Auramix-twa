@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraMix — Home &amp; 60fps Visualizer</title>
+  <title>AuraMix — OReality DSP, EQ &amp; Motion DJ</title>
   <link rel="manifest" href="../../manifest.json">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -125,139 +125,166 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
           <span class="material-symbols-outlined text-success text-sm" aria-hidden="true">offline_pin</span>
-          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48kHz · Offline</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48kHz · Limiter On</span>
         </div>
       </div>
 
       <!-- COMPONENT: searchbar-standard -->
       <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant focus-within:border-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-on-surface-variant text-lg" aria-hidden="true">search</span>
-        <input id="global-search" type="search" aria-label="Search tracks, artists, moods, or playlists" placeholder="Search tracks, moods, playlists..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
-        <a href="../playlists-search/PlaylistsSearch.html" aria-label="Open full search filters" class="text-primary hover:text-secondary">
-          <span class="material-symbols-outlined text-lg">tune</span>
-        </a>
+        <input type="search" aria-label="Search tracks, artists, moods, or playlists" placeholder="Search EQ presets or tracks..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
       </form>
     </header>
 
-    <!-- Main Workspace -->
+    <!-- Main Content -->
     <main class="relative z-10 flex-1 px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-xl">
 
-      <!-- 60fps Canvas Audio Visualizer Card -->
-      <section aria-label="60fps Audio Visualizer" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- OReality Music 5-Band EQ -->
+      <section aria-label="OReality 5-Band Equalizer" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between gap-gutter-sm">
           <div>
-            <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance" data-design-text-token="display-lg-mobile">Live Aura Stage</h1>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FFT 2048 · 60fps Web Audio Analyser</p>
+            <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">OReality 5-Band EQ</h1>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Parametric Gain (-12dB to +12dB)</p>
           </div>
-          <span id="fps-badge" class="font-mono text-mono-sm text-primary tabular-nums px-gutter-sm py-gutter-xs rounded-full bg-primary-container border border-primary/30" data-design-text-token="mono-sm">60 FPS</span>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Studio</span>
         </div>
 
-        <!-- Visualizer Mode Switcher Chips -->
-        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Visualizer modes">
-          <button type="button" data-vis-mode="bars" aria-pressed="true" class="vis-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">bar_chart</span>
-            <span data-design-text-token="label-sm">Golden Bars</span>
-          </button>
-          <button type="button" data-vis-mode="aura" aria-pressed="false" class="vis-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">adjust</span>
-            <span data-design-text-token="label-sm">Aura Ripple</span>
-          </button>
-          <button type="button" data-vis-mode="line" aria-pressed="false" class="vis-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface">
-            <span class="material-symbols-outlined text-sm" aria-hidden="true">show_chart</span>
-            <span data-design-text-token="label-sm">Spectrum Line</span>
-          </button>
+        <!-- EQ Presets -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="EQ Presets">
+          <button type="button" data-eq="studio" aria-pressed="true" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0">OReality Studio</button>
+          <button type="button" data-eq="flat" aria-pressed="false" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Flat</button>
+          <button type="button" data-eq="bass" aria-pressed="false" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Bass Boost</button>
+          <button type="button" data-eq="vocal" aria-pressed="false" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Vocal Clarity</button>
+          <button type="button" data-eq="hall" aria-pressed="false" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Concert Hall</button>
+          <button type="button" data-eq="night" aria-pressed="false" class="eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0">Deep Night</button>
         </div>
 
-        <!-- HTML5 Canvas -->
-        <div class="relative w-full h-44 rounded-sm bg-obsidian-black/90 border border-outline-variant overflow-hidden">
-          <canvas id="aura-canvas" class="w-full h-full block"></canvas>
-          <div class="absolute bottom-gutter-sm left-gutter-sm right-gutter-sm flex items-center justify-between pointer-events-none">
-            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">OReality Studio EQ</span>
-            <span id="peak-db" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">-1.2 dBFS</span>
-          </div>
+        <!-- 5-Band Sliders -->
+        <div class="flex flex-col gap-gutter-md">
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">60Hz · Sub-bass</span>
+              <span class="eq-val font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+3.5 dB</span>
+            </div>
+            <input type="range" min="-12" max="12" value="3.5" step="0.5" class="eq-slider w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          </label>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">230Hz · Bass</span>
+              <span class="eq-val font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+2.0 dB</span>
+            </div>
+            <input type="range" min="-12" max="12" value="2.0" step="0.5" class="eq-slider w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          </label>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">910Hz · Mid</span>
+              <span class="eq-val font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.0 dB</span>
+            </div>
+            <input type="range" min="-12" max="12" value="0" step="0.5" class="eq-slider w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          </label>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">3.6kHz · High-Mid</span>
+              <span class="eq-val font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+2.5 dB</span>
+            </div>
+            <input type="range" min="-12" max="12" value="2.5" step="0.5" class="eq-slider w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          </label>
+
+          <label class="w-full flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">14kHz · Treble</span>
+              <span class="eq-val font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">+4.0 dB</span>
+            </div>
+            <input type="range" min="-12" max="12" value="4.0" step="0.5" class="eq-slider w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          </label>
         </div>
       </section>
 
-      <!-- Dual Audio Deck & Mood-Based Smart Auto-Mix -->
-      <section aria-label="Dual Deck Auto-Mix" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between gap-gutter-sm">
-          <div>
-            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Smart Auto-Mix</h2>
-            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dual-Deck Equal-Power Crossfade</p>
-          </div>
-          <button id="automix-toggle" type="button" role="switch" aria-checked="true" aria-label="Enable Auto-Mix" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-            <span class="inline-block h-4 w-4 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change"></span>
-          </button>
+      <!-- ConvolverNode Hall Reverb & Dynamics -->
+      <section aria-label="Reverb and Dynamics DSP" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Hall Reverb &amp; Dynamics</h2>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">ConvolverNode</span>
         </div>
 
-        <!-- Deck A & Deck B Cards -->
-        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
-          <article class="h-full rounded-sm bg-surface-container-high/90 border border-primary/40 p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">DECK A</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">122 BPM</span>
-            </div>
-            <img src="images/image_2.png" alt="Obsidian Nocturne cover" class="w-full h-20 object-cover rounded-sm">
-            <div class="flex flex-col">
-              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Obsidian Nocturne</span>
-              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kaelen Vance</span>
-            </div>
-          </article>
-
-          <article class="h-full rounded-sm bg-surface-container-high/90 border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-            <div class="flex items-center justify-between">
-              <span class="font-mono text-mono-sm text-secondary tabular-nums" data-design-text-token="mono-sm">DECK B</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">124 BPM</span>
-            </div>
-            <img src="images/image_3.png" alt="Warm Amber Groove cover" class="w-full h-20 object-cover rounded-sm">
-            <div class="flex flex-col">
-              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Warm Amber Groove</span>
-              <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Solstice Trio</span>
-            </div>
-          </article>
+        <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Reverb impulse presets">
+          <button type="button" class="py-gutter-xs rounded-sm bg-primary text-on-primary font-label text-label-sm">Studio</button>
+          <button type="button" class="py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Club</button>
+          <button type="button" class="py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Large Hall</button>
+          <button type="button" class="py-gutter-xs rounded-sm bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">Cathedral</button>
         </div>
 
-        <!-- Equal-Power Crossfader & Duration -->
         <label class="w-full flex flex-col gap-gutter-xs">
           <div class="flex items-center justify-between">
-            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Equal-Power Crossfade</span>
-            <span id="crossfade-readout" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">6.0s · Deck A 72%</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Reverb Wet / Dry Mix</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">28%</span>
           </div>
-          <input id="crossfader-slider" type="range" min="0" max="100" value="28" step="1" class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+          <input type="range" min="0" max="100" value="28" step="1" class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
         </label>
 
-        <!-- Mood Tags -->
-        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Auto-Mix mood presets">
-          <button type="button" aria-pressed="true" class="mood-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
-            <span data-design-text-token="label-sm">Chill</span>
-          </button>
-          <button type="button" aria-pressed="false" class="mood-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-            <span data-design-text-token="label-sm">Energetic</span>
-          </button>
-          <button type="button" aria-pressed="false" class="mood-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-            <span data-design-text-token="label-sm">Focus</span>
-          </button>
-          <button type="button" aria-pressed="false" class="mood-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-            <span data-design-text-token="label-sm">Party</span>
-          </button>
-          <button type="button" aria-pressed="false" class="mood-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-            <span data-design-text-token="label-sm">Sad</span>
-          </button>
+        <label class="w-full flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Stereo Widener</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">115%</span>
+          </div>
+          <input type="range" min="50" max="150" value="115" step="1" class="w-full h-1.5 bg-surface-container-highest rounded-full appearance-none cursor-pointer accent-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Compressor</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">4:1</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Soft Limiter</span>
+            <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">-0.3dB</span>
+          </div>
         </div>
       </section>
 
-      <!-- Live AI Voice Transcript Banner (appears when active) -->
-      <section id="voice-panel" hidden class="rounded-md bg-primary-container/90 backdrop-blur-md border border-primary/50 p-gutter-md flex items-center justify-between gap-gutter-md">
-        <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: &#39;FILL&#39; 1;">record_voice_over</span>
-          <div class="flex flex-col">
-            <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">AI Voice Assistant</span>
-            <span id="voice-transcript" class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">&#34;Set EQ to Concert Hall&#34;</span>
+      <!-- Motion Sensor DJ & EQ Control (Safety-Gated) -->
+      <section aria-label="Motion Sensor DJ Controls" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Motion Sensor DJ</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">EMA Low-Pass · ±3° Deadzone · Off by Default</p>
+          </div>
+          <button id="motion-master-toggle" type="button" role="switch" aria-checked="false" aria-label="Enable Motion Sensor DJ" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="motion-thumb" class="inline-block h-4 w-4 translate-x-1 rounded-full bg-on-surface-variant transition-transform duration-state-change"></span>
+          </button>
+        </div>
+
+        <!-- Gesture Meters (Roll, Pitch, Shake) -->
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Roll (γ)</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.0°</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crossfader</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pitch (β)</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">0.0°</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">DJ Filter</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shake</span>
+            <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Idle</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">FX Throw</span>
           </div>
         </div>
-        <button type="button" onclick="document.getElementById(&#39;voice-panel&#39;).hidden = true" aria-label="Dismiss voice transcript" class="text-on-primary-container">
-          <span class="material-symbols-outlined text-lg">close</span>
-        </button>
+
+        <!-- Hold-to-Engage Clutch & Recalibrate Zero -->
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="flex-1 py-gutter-sm px-gutter-md rounded-full bg-primary-container text-on-primary-container border border-primary/40 font-label text-label-sm">
+            <span data-design-text-token="label-sm">Hold to Engage Clutch</span>
+          </button>
+          <button type="button" class="py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Recalibrate Zero</span>
+          </button>
+        </div>
       </section>
 
     </main>
@@ -270,16 +297,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Expandable Bottom Mini-Player -->
     <div id="mini-player" class="fixed bottom-16 left-0 right-0 max-w-md mx-auto z-20 px-page-margin pb-gutter-sm">
       <div class="rounded-md bg-surface-container-high/95 backdrop-blur-md border border-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-        <button type="button" id="expand-player-btn" class="flex items-center gap-gutter-sm flex-1 text-left">
+        <a href="../home-visualizer/HomeVisualizer.html" class="flex items-center gap-gutter-sm flex-1 text-left">
           <img src="images/image_2.png" alt="Now playing" class="w-10 h-10 rounded-sm object-cover shrink-0">
           <div class="flex flex-col min-w-0">
             <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Obsidian Nocturne</span>
             <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kaelen Vance · 02:14 / 04:08</span>
           </div>
-        </button>
+        </a>
         <div class="flex items-center gap-gutter-xs shrink-0">
-          <button type="button" id="play-pause-btn" aria-label="Play or pause" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
-            <span id="play-icon" class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
+          <button type="button" aria-label="Play or pause" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;">pause</span>
           </button>
           <button type="button" aria-label="Next track" class="w-9 h-9 rounded-full bg-surface-container text-on-surface flex items-center justify-center">
             <span class="material-symbols-outlined text-lg">skip_next</span>
@@ -291,16 +318,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Bottom Navigation Shell (4 Tabs) -->
     <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-30 bg-obsidian-black/95 backdrop-blur-md border-t border-outline-variant px-gutter-sm py-gutter-xs">
       <div class="grid grid-cols-4 gap-gutter-xs">
-        <a href="../home-visualizer/HomeVisualizer.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm bg-primary-container text-primary">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">home</span>
+        <a href="../home-visualizer/HomeVisualizer.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
         </a>
         <a href="../playlists-search/PlaylistsSearch.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">queue_music</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Playlists</span>
         </a>
-        <a href="../dsp-eq-motion/DspEqMotion.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">equalizer</span>
+        <a href="../dsp-eq-motion/DspEqMotion.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">equalizer</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">DSP/EQ</span>
         </a>
         <a href="../settings-pwa-twa/SettingsPwaTwa.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
@@ -313,116 +340,53 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      const canvas = document.getElementById('aura-canvas');
-      const ctx = canvas.getContext('2d');
-      let mode = 'bars';
-      let isPlaying = true;
-      let phase = 0;
+      const sliders = document.querySelectorAll('.eq-slider');
+      const vals = document.querySelectorAll('.eq-val');
+      sliders.forEach((s, i) => {
+        s.addEventListener('input', () => {
+          const v = Number(s.value);
+          vals[i].textContent = `${v >= 0 ? '+' : ''}${v.toFixed(1)} dB`;
+        });
+      });
 
-      function resizeCanvas() {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
-        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      }
-      resizeCanvas();
-      window.addEventListener('resize', resizeCanvas);
+      const presets = {
+        studio: [3.5, 2.0, 0.0, 2.5, 4.0],
+        flat: [0, 0, 0, 0, 0],
+        bass: [8.0, 5.5, 0.0, 1.0, 2.0],
+        vocal: [-1.5, 0.0, 4.5, 5.0, 2.5],
+        hall: [4.0, 2.5, -1.0, 3.5, 5.5],
+        night: [5.0, 3.0, -2.0, 1.5, -1.0]
+      };
 
-      document.querySelectorAll('.vis-mode-btn').forEach((btn) => {
+      document.querySelectorAll('.eq-preset').forEach((btn) => {
         btn.addEventListener('click', () => {
-          mode = btn.dataset.visMode;
-          document.querySelectorAll('.vis-mode-btn').forEach((b) => {
+          const p = presets[btn.dataset.eq] || presets.studio;
+          sliders.forEach((s, i) => {
+            s.value = p[i];
+            vals[i].textContent = `${p[i] >= 0 ? '+' : ''}${p[i].toFixed(1)} dB`;
+          });
+          document.querySelectorAll('.eq-preset').forEach((b) => {
             const active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
-              ? 'vis-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm transition-colors duration-state-change'
-              : 'vis-mode-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm transition-colors duration-state-change hover:text-on-surface';
+              ? 'eq-preset px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0'
+              : 'eq-preset px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm shrink-0';
           });
         });
       });
 
-      document.getElementById('play-pause-btn').addEventListener('click', () => {
-        isPlaying = !isPlaying;
-        document.getElementById('play-icon').textContent = isPlaying ? 'pause' : 'play_arrow';
+      const motionBtn = document.getElementById('motion-master-toggle');
+      const motionThumb = document.getElementById('motion-thumb');
+      motionBtn.addEventListener('click', () => {
+        const next = motionBtn.getAttribute('aria-checked') !== 'true';
+        motionBtn.setAttribute('aria-checked', next ? 'true' : 'false');
+        motionBtn.className = next
+          ? 'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-primary transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+          : 'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-surface-container-highest border border-outline-variant transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+        motionThumb.className = next
+          ? 'inline-block h-4 w-4 translate-x-6 rounded-full bg-on-primary transition-transform duration-state-change'
+          : 'inline-block h-4 w-4 translate-x-1 rounded-full bg-on-surface-variant transition-transform duration-state-change';
       });
-
-      const crossfader = document.getElementById('crossfader-slider');
-      const crossfadeReadout = document.getElementById('crossfade-readout');
-      crossfader.addEventListener('input', () => {
-        const deckAPct = 100 - Number(crossfader.value);
-        crossfadeReadout.textContent = `6.0s · Deck A ${deckAPct}%`;
-      });
-
-      document.getElementById('voice-mic-btn').addEventListener('click', () => {
-        const panel = document.getElementById('voice-panel');
-        const transcript = document.getElementById('voice-transcript');
-        panel.hidden = false;
-        const commands = [
-          '"Play Chill playlist"',
-          '"Set EQ to Hall Reverb"',
-          '"Enable Auto-Mix"',
-          '"Search Obsidian Nocturne"'
-        ];
-        transcript.textContent = commands[Math.floor(Math.random() * commands.length)];
-        if ('speechSynthesis' in window) {
-          try {
-            const utter = new SpeechSynthesisUtterance('AuraMix command applied');
-            utter.rate = 1.05;
-            window.speechSynthesis.speak(utter);
-          } catch (e) {}
-        }
-      });
-
-      function renderFrame() {
-        const w = canvas.clientWidth || 320;
-        const h = canvas.clientHeight || 176;
-        ctx.clearRect(0, 0, w, h);
-
-        if (isPlaying) phase += 0.045;
-        const count = 40;
-
-        if (mode === 'bars') {
-          const barW = (w - 24) / count;
-          for (let i = 0; i < count; i++) {
-            const amp = isPlaying
-              ? 0.25 + 0.65 * Math.abs(Math.sin(phase + i * 0.28) * Math.cos(phase * 0.6 + i * 0.12))
-              : 0.12;
-            const barH = Math.max(6, amp * (h - 40));
-            const x = 12 + i * barW;
-            const y = h - 24 - barH;
-            const grad = ctx.createLinearGradient(0, y, 0, h - 24);
-            grad.addColorStop(0, '#F59E0B');
-            grad.addColorStop(1, '#D4AF37');
-            ctx.fillStyle = grad;
-            ctx.fillRect(x + 1, y, Math.max(2, barW - 3), barH);
-          }
-        } else if (mode === 'aura') {
-          const cx = w / 2;
-          const cy = h / 2 - 6;
-          for (let r = 1; r <= 4; r++) {
-            const radius = 16 + r * 14 + (isPlaying ? Math.sin(phase * 1.4 - r) * 6 : 0);
-            ctx.beginPath();
-            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-            ctx.strokeStyle = r % 2 === 0 ? 'rgba(245, 158, 11, 0.7)' : 'rgba(212, 175, 55, 0.85)';
-            ctx.lineWidth = 2;
-            ctx.stroke();
-          }
-        } else {
-          ctx.beginPath();
-          for (let i = 0; i <= count; i++) {
-            const x = 12 + (i / count) * (w - 24);
-            const y = h / 2 - 8 + (isPlaying ? Math.sin(phase * 1.5 + i * 0.35) * 34 : 0);
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          }
-          ctx.strokeStyle = '#D4AF37';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-        }
-        requestAnimationFrame(renderFrame);
-      }
-      requestAnimationFrame(renderFrame);
     })();
   </script>
 
