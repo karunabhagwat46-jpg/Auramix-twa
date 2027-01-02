@@ -9,9 +9,8 @@
   "description":"A rich music streaming and EQ visualizer app",
   "start_url": "/",
   "theme_color": "#ffffff",
-  "icons": 
+  "icons": [
      { "src": "https://auramix-twa.karunabhagwat46.workers.dev/favicon.ico",
       "type": "image/x-icon"}
-    }
   ]
 }
