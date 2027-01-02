@@ -5,7 +5,8 @@
   "name": "AuraMix Music Player",
   "orientation": "any",
   "scope": "/",
-  "short_name": "description": "A rich music streaming and EQ visualizer app",
+  "short_name": "AuraMix",
+  "description":"A rich music streaming and EQ visualizer app",
   "start_url": "/",
   "theme_color": "#ffffff",
   "icons": [
@@ -13,8 +14,8 @@
       "sizes": "192x192",
       "type": "image/png", 
       "purpose": "any maskable" }
-      "src": "https://auramix-twa.karunabhagwat46.workers.dev/favicon.ico",
-      "type": "image/x-icon",
+     { "src": "https://auramix-twa.karunabhagwat46.workers.dev/favicon.ico",
+      "type": "image/x-icon",}
     }
   ]
 }
