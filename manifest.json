@@ -10,7 +10,7 @@
   "start_url": "/",
   "theme_color": "#ffffff",
   "icons": [
-    { "src": "1798859285398.jpg",
-      "type": "image/jpeg" ,"sizes":"192x192"}
+    { "src": "1798859998400.png",
+      "type": "image/png" ,"sizes":"192x192"}
   ]
 }
