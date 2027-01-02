@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AuraMix — Playlists &amp; Search</title>
+  <title>AuraMix — Settings, Wallpapers &amp; APK</title>
   <link rel="manifest" href="../../manifest.json">
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
@@ -125,133 +125,96 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container border border-outline-variant">
           <span class="material-symbols-outlined text-success text-sm" aria-hidden="true">offline_pin</span>
-          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">48kHz · Offline</span>
+          <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">PWA · TWA Ready</span>
         </div>
       </div>
 
       <!-- COMPONENT: searchbar-standard -->
       <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="event.preventDefault();" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant focus-within:border-primary transition-colors duration-state-change">
         <span class="material-symbols-outlined text-on-surface-variant text-lg" aria-hidden="true">search</span>
-        <input id="library-search" type="search" aria-label="Search songs, artists, albums, moods, or playlists" placeholder="Filter songs, artists, moods..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+        <input type="search" aria-label="Search settings or APK build steps" placeholder="Search wallpapers, cache, APK steps..." class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
       </form>
     </header>
 
     <!-- Main Content -->
     <main class="relative z-10 flex-1 px-page-margin pt-gutter-lg pb-44 flex flex-col gap-gutter-xl">
 
-      <!-- Header + Actions -->
-      <section class="flex items-center justify-between gap-gutter-sm">
-        <div>
-          <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Playlists &amp; Vault</h1>
-          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">IndexedDB Offline Audio · Drag to Reorder</p>
-        </div>
-        <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer hover:bg-secondary transition-colors duration-state-change">
-          <span class="material-symbols-outlined text-sm" aria-hidden="true">upload_file</span>
-          <span data-design-text-token="label-sm">Upload Audio</span>
-          <input id="audio-upload-input" type="file" accept="audio/*" multiple class="hidden">
-        </label>
-      </section>
-
-      <!-- Quick Filter Chips -->
-      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filter library by mood">
-        <button type="button" data-filter="all" aria-pressed="true" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm">
-          <span data-design-text-token="label-sm">All</span>
-        </button>
-        <button type="button" data-filter="Chill" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Chill</span>
-        </button>
-        <button type="button" data-filter="Energetic" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Energetic</span>
-        </button>
-        <button type="button" data-filter="Focus" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Focus</span>
-        </button>
-        <button type="button" data-filter="Party" aria-pressed="false" class="filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm">
-          <span data-design-text-token="label-sm">Party</span>
-        </button>
+      <div>
+        <h1 class="font-headline text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">Settings &amp; TWA</h1>
+        <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Wallpapers, Offline Storage &amp; Bubblewrap APK</p>
       </div>
 
-      <!-- Playlists Row -->
-      <section aria-label="Your Playlists" class="flex flex-col gap-gutter-md">
+      <!-- Curated Wallpapers & Custom Upload -->
+      <section aria-label="Wallpaper Presets" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Curated Playlists</h2>
-          <button type="button" id="new-playlist-btn" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-primary hover:text-secondary">
-            <span class="material-symbols-outlined text-base" aria-hidden="true">add</span>
-            <span data-design-text-token="label-sm">New Playlist</span>
-          </button>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Backdrop Wallpapers</h2>
+          <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">Max 12 MB</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
-          <article class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-            <img src="images/image_2.png" alt="Obsidian Late Night" class="w-full h-24 object-cover rounded-sm">
-            <div class="flex flex-col">
-              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Obsidian Late Night</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12 tracks · Chill</span>
-            </div>
-          </article>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">None / Default</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Obsidian Matte</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Warm Amber Vinyl</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Midnight Studio</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant text-left font-label text-label-sm text-on-surface-variant">Soft Rain Glass</button>
+          <button type="button" class="p-gutter-sm rounded-sm bg-primary-container border border-primary text-left font-label text-label-sm text-on-primary-container">Concert Hall Bokeh</button>
+        </div>
 
-          <article class="h-full rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-            <img src="images/image_3.png" alt="Golden Analog Session" class="w-full h-24 object-cover rounded-sm">
-            <div class="flex flex-col">
-              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Golden Analog</span>
-              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">9 tracks · Focus</span>
-            </div>
-          </article>
+        <div class="flex items-center gap-gutter-sm">
+          <label class="flex-1 inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-full bg-primary text-on-primary font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-sm" aria-hidden="true">image</span>
+            <span data-design-text-token="label-sm">Upload Image</span>
+            <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" class="hidden">
+          </label>
+          <button type="button" class="flex-1 py-gutter-sm px-gutter-md rounded-full bg-surface-container-high text-on-surface border border-outline-variant font-label text-label-sm">
+            <span data-design-text-token="label-sm">Load HTTPS URL</span>
+          </button>
         </div>
       </section>
 
-      <!-- Track Queue with Drag-and-Drop Reordering -->
-      <section aria-label="Track Queue" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <!-- Offline Cache & IndexedDB Status -->
+      <section aria-label="Offline Caching" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Offline Queue</h2>
-          <span id="track-count" class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">4 tracks</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Offline Cache</h2>
+          <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">SW Active</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">App Shell</span>
+            <span class="font-mono text-mono-sm text-on-surface" data-design-text-token="mono-sm">Cache-First</span>
+          </div>
+          <div class="p-gutter-sm rounded-sm bg-surface-container-high border border-outline-variant flex flex-col">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">IndexedDB</span>
+            <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">184 MB Cached</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bubblewrap / TWA Android APK Pipeline -->
+      <section aria-label="Bubblewrap TWA APK Build" class="rounded-md bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Bubblewrap TWA APK</h2>
+          <span class="material-symbols-outlined text-primary" aria-hidden="true">android</span>
         </div>
 
-        <ul id="track-list" class="flex flex-col gap-gutter-sm">
-          <li draggable="true" data-mood="Chill" class="track-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-high/80 border border-outline-variant cursor-grab">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-base" aria-hidden="true">drag_indicator</span>
-              <div class="flex flex-col min-w-0">
-                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Obsidian Nocturne</span>
-                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Kaelen Vance · Chill</span>
-              </div>
-            </div>
-            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0" data-design-text-token="mono-sm">04:08</span>
+        <ol class="flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-variant">
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">01</span>
+            <span>Deploy HTTPS PWA (Vercel/Firebase) and verify manifest + Service Worker.</span>
           </li>
-
-          <li draggable="true" data-mood="Focus" class="track-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-high/80 border border-outline-variant cursor-grab">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-base" aria-hidden="true">drag_indicator</span>
-              <div class="flex flex-col min-w-0">
-                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Warm Amber Groove</span>
-                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Solstice Trio · Focus</span>
-              </div>
-            </div>
-            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">03:45</span>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">02</span>
+            <span>Install Node.js, JDK 17, Android SDK &amp; <span class="font-mono text-on-surface">@bubblewrap/cli</span>.</span>
           </li>
-
-          <li draggable="true" data-mood="Energetic" class="track-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-high/80 border border-outline-variant cursor-grab">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-base" aria-hidden="true">drag_indicator</span>
-              <div class="flex flex-col min-w-0">
-                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Velvet Subharmonic</span>
-                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mira &amp; The Pulse · Energetic</span>
-              </div>
-            </div>
-            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">03:22</span>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">03</span>
+            <span>Run <span class="font-mono text-on-surface">bubblewrap init --manifest=...</span> and <span class="font-mono text-on-surface">bubblewrap build</span>.</span>
           </li>
-
-          <li draggable="true" data-mood="Party" class="track-row flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-sm bg-surface-container-high/80 border border-outline-variant cursor-grab">
-            <div class="flex items-center gap-gutter-sm min-w-0">
-              <span class="material-symbols-outlined text-on-surface-variant text-base" aria-hidden="true">drag_indicator</span>
-              <div class="flex flex-col min-w-0">
-                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Gilded Horizon</span>
-                <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dorian Vale · Party</span>
-              </div>
-            </div>
-            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="mono-sm">04:51</span>
+          <li class="flex items-start gap-gutter-sm">
+            <span class="font-mono text-mono-sm text-primary tabular-nums shrink-0">04</span>
+            <span>Host SHA-256 fingerprint at <span class="font-mono text-on-surface">/.well-known/assetlinks.json</span> for fullscreen TWA.</span>
           </li>
-        </ul>
+        </ol>
       </section>
 
     </main>
@@ -289,64 +252,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-xl" aria-hidden="true">home</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
         </a>
-        <a href="../playlists-search/PlaylistsSearch.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm bg-primary-container text-primary">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">queue_music</span>
+        <a href="../playlists-search/PlaylistsSearch.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true">queue_music</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Playlists</span>
         </a>
         <a href="../dsp-eq-motion/DspEqMotion.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
           <span class="material-symbols-outlined text-xl" aria-hidden="true">equalizer</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">DSP/EQ</span>
         </a>
-        <a href="../settings-pwa-twa/SettingsPwaTwa.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm text-on-surface-variant hover:text-on-surface">
-          <span class="material-symbols-outlined text-xl" aria-hidden="true">tune</span>
+        <a href="../settings-pwa-twa/SettingsPwaTwa.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm rounded-sm bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-xl" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">tune</span>
           <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
         </a>
       </div>
     </nav>
   </div>
-
-  <script>
-    (function () {
-      const searchInput = document.getElementById('library-search');
-      const rows = Array.from(document.querySelectorAll('.track-row'));
-      const countEl = document.getElementById('track-count');
-      let activeFilter = 'all';
-      let debounceTimer = null;
-
-      function applyFilters() {
-        const q = (searchInput.value || '').trim().toLowerCase();
-        let visible = 0;
-        rows.forEach((row) => {
-          const text = row.textContent.toLowerCase();
-          const mood = row.dataset.mood || '';
-          const matchMood = activeFilter === 'all' || mood === activeFilter;
-          const matchQuery = !q || text.includes(q);
-          row.hidden = !(matchMood && matchQuery);
-          if (!row.hidden) visible++;
-        });
-        countEl.textContent = `${visible} tracks`;
-      }
-
-      searchInput.addEventListener('input', () => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(applyFilters, 180);
-      });
-
-      document.querySelectorAll('.filter-chip').forEach((chip) => {
-        chip.addEventListener('click', () => {
-          activeFilter = chip.dataset.filter;
-          document.querySelectorAll('.filter-chip').forEach((c) => {
-            const active = c === chip;
-            c.setAttribute('aria-pressed', active ? 'true' : 'false');
-            c.className = active
-              ? 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-sm'
-              : 'filter-chip px-gutter-md py-gutter-xs rounded-full bg-surface-container-high text-on-surface-variant border border-outline-variant font-label text-label-sm';
-          });
-          applyFilters();
-        });
-      });
-    })();
-  </script>
 
 
 </body></html>
